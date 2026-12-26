@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxiteles — background remover, offline</title>
+<meta name="description" content="Praxiteles: cut the subject out of any photo, offline on your own machine. Transparent PNGs, batch folders, white backgrounds. Pro US$9/month.">
+<meta property="og:title" content="Praxiteles — background remover">
+<meta property="og:description" content="Offline background removal. Your photos never leave your computer. Pro US$9/month.">
+<meta property="og:image" content="cover.png">
+<style>
+  :root{--gold:#d4af37;--ink:#0b0b0d;--panel:#141416;--text:#ece5d3;--muted:#b8b09a}
+  *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+  header{position:relative}
+  header img.cover{width:100%;display:block}
+  .hero{position:absolute;inset:auto 0 0 0;padding:24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+  h1{margin:0;font-size:clamp(34px,7vw,72px);letter-spacing:.14em;color:var(--gold)}
+  .tag{font-size:clamp(16px,2.6vw,22px);color:var(--text);margin:4px 0 0}
+  h2{color:var(--gold);letter-spacing:.06em;margin-top:44px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid #2c2c30;border-top:3px solid var(--gold);padding:20px;border-radius:6px}
+  .price{font-size:34px;color:var(--gold)}
+  table{width:100%;border-collapse:collapse} th,td{padding:8px 10px;border-bottom:1px solid #2c2c30;text-align:left}
+  th{color:var(--gold)} code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+  pre{background:var(--panel);padding:16px;overflow:auto;border-radius:6px;border:1px solid #2c2c30}
+  a{color:var(--gold)} .muted{color:var(--muted);font-size:14px}
+  footer{border-top:1px solid #2c2c30;margin-top:56px;padding-top:20px}
+  img.logo{width:120px;border-radius:18px;float:right;margin:0 0 12px 16px}
+</style>
+</head>
+<body>
+<header>
+  <img class="cover" src="cover.png" alt="Golden bust of Praxiteles, the background dissolving away behind the figure, golden corn emblem">
+  <div class="hero wrap">
+    <h1>PRAXITELES</h1>
+    <p class="tag">Background remover. Offline, on your own machine. Your photos never leave your computer.</p>
+  </div>
+</header>
+<main class="wrap">
+  <p><img class="logo" src="logo.png" alt="Praxiteles logo">
+  Praxiteles of Athens was the sculptor who freed the figure from the
+  stone — the Aphrodite of Knidos, Hermes and the infant Dionysus, the
+  famous S-curve. This Praxiteles frees the figure from the photograph:
+  people, products, pets and objects lifted cleanly off their
+  backgrounds, hair and fine edges kept, as a transparent PNG.</p>
+
+  <p>Praxiteles is a Rust command-line tool running a
+  44-million-parameter segmentation model locally — the lite member of
+  its family, about a fifth the size of the full model, built for clean
+  edges at 1024×1024.</p>
+
+  <h2>Pay to use</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Free demo</h3>
+      <p class="price">US$0</p>
+      <ul>
+        <li>One image at a time, 3 images a day</li>
+        <li>Transparent PNG, up to 1024 px</li>
+        <li>Runs fully offline</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Praxiteles Pro</h3>
+      <p class="price">US$9<span style="font-size:16px">/month</span></p>
+      <ul>
+        <li>Batch: many images or a whole folder</li>
+        <li>Full-resolution output</li>
+        <li>White, black or any colour background</li>
+        <li>Alpha mask export, no daily limit</li>
+      </ul>
+      <p>To subscribe, email
+      <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a> and
+      you will be sent the checkout link and your unlock code. No refunds.</p>
+    </div>
+  </div>
+
+  <h2>Install and use</h2>
+  <pre>git clone https://github.com/SimoesCTT/praxiteles-cutout
+cd praxiteles-cutout
+cargo install --path .     # Rust binary
+praxiteles setup           # one-time model download, checksum-verified
+
+praxiteles cutout portrait.jpg                    # free demo
+praxiteles unlock YOUR-CODE                       # Pro, code emailed after payment
+praxiteles cutout product.jpg --background white
+praxiteles cutout photos/ --output-dir cutouts/</pre>
+  <p class="muted">Input: png, jpg, webp, bmp, gif. Output: PNG.</p>
+
+  <h2>The model in numbers</h2>
+  <p>Published figures for the underlying model, cited as published;
+  sources in the repository's ATTRIBUTION.md:</p>
+  <table>
+    <tr><th>Model</th><th>Parameters</th><th>Weights</th><th>Working size</th></tr>
+    <tr><td><strong>Praxiteles' model (lite)</strong></td><td><strong>44.4M</strong></td><td><strong>183 MB</strong></td><td><strong>1024×1024</strong></td></tr>
+    <tr><td>Full-size model of the same family</td><td>~220M</td><td>~444 MB</td><td>1024×1024</td></tr>
+  </table>
+  <p class="muted">The lite model keeps the family's bilateral-reference
+  design for fine structures — hair strands, fur, wires, mesh — at about
+  a fifth of the parameters. Third-party measurements put it at roughly
+  74 ms per image on an RTX 4090 and a few seconds per image on CPU.
+  The mask is computed at 1024×1024 and scaled to your photo; Pro
+  cutouts are full resolution.</p>
+
+  <h2>Licence</h2>
+  <p>Praxiteles' wrapper code: Source-Available Licence 1.0 (individual
+  use open; Linux distributions may not package or redistribute without
+  prior written permission). Underlying model weights: MIT Licence —
+  commercial use permitted with the copyright notice kept. Full texts
+  and attribution in the
+  <a href="https://github.com/SimoesCTT/praxiteles-cutout">repository</a>;
+  model card at
+  <a href="https://github.com/SimoesCTT/praxiteles-model">praxiteles-model</a>.</p>
+
+  <footer>
+    <p>Praxiteles is a product by Americo Simoes (OLYSSIPO). Support:
+    <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
