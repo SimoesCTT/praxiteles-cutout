@@ -61,8 +61,8 @@ const CODE_HASHES: &[(&str, &str)] = &[
 ];
 
 // Filled in once the Singapore Stripe link and Payhip listing are live.
-const STRIPE_PRO_URL: &str = "";
-const PAYHIP_URL: &str = "";
+const STRIPE_PRO_URL: &str = "https://buy.stripe.com/00w7sEfL92lH93PfibbbG0A";
+const PAYHIP_URL: &str = "https://payhip.com/b/jJzEp";
 
 fn sha256_hex(data: &[u8]) -> String {
     const K: [u32; 64] = [
