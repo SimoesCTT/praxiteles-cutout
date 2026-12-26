@@ -28,9 +28,7 @@ Model card: https://github.com/SimoesCTT/praxiteles-model
 | Mask export | — | Alpha mask PNG alongside the cutout |
 | Daily limit | 3 images | None |
 
-To subscribe, email **amexsimoes@gmail.com** and you will be sent the
-checkout link and your unlock code. (Stripe and Payhip listings are
-being set up; the price is US$9/month either way.)
+**Subscribe to Praxiteles Pro (US$9/month):** [Stripe checkout](https://buy.stripe.com/00w7sEfL92lH93PfibbbG0A) or [Payhip](https://payhip.com/b/jJzEp). Your monthly unlock code is emailed after payment.
 
 After payment you are emailed a monthly unlock code:
 
