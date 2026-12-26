@@ -1,5 +1,9 @@
 # Praxiteles — store copy and checkout spec
 
+## Live checkout links (wired 2026-12-26)
+- Stripe: https://buy.stripe.com/00w7sEfL92lH93PfibbbG0A
+- Payhip: https://payhip.com/b/jJzEp
+
 Browser tasks for the parent agent (Stripe/Payhip cannot be done by the
 build subagent). No upstream model branding in any store copy — the
 model name belongs only in ATTRIBUTION.md / LICENSE-MODEL.md.
